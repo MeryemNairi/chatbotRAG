@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <h1>Bonjour✨</h1>
+          <p>
+            Charge ton CV ou portfolio en PDF et laisse le chatbot raconter ton histoire
+            de manière lumineuse et personnalisée.
+          </p>
+        </div>
+        <div class="badge">Portfolio RAG</div>
+      </header>
+
+      <section class="panel">
+        <h2>1. Télécharger ton PDF</h2>
+        <p class="hint">
+          Choisis ton CV ou un document de présentation, puis clique sur « Indexer ».
+        </p>
+        <form id="upload-form">
+          <label class="file-input">
+            <input id="pdf-input" type="file" accept="application/pdf" />
+            <span>Sélectionner un PDF</span>
+          </label>
+          <button type="submit" id="upload-btn">Indexer</button>
+        </form>
+        <div id="status" role="status"></div>
+      </section>
+
+      <section class="panel chat">
+        <h2>2. Discute avec ton double</h2>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="question"
+            type="text"
+            placeholder="Pose une question sur ton profil..."
+            autocomplete="off"
+          />
+          <button type="submit">Envoyer</button>
+        </form>
+      </section>
+
+      <footer>
+        <button id="reset-btn" class="reset-btn">Réinitialiser la conversation</button>
+        <span class="footnote">
+          API locale sur <code>http://localhost:8000</code>. Garde ta clé OpenAI dans ton fichier <code>.env</code>.
+        </span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
